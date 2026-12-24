@@ -29,6 +29,10 @@ export function diagnoseAdset(adset: Adset, ref: DiagnosisReference): Verdict {
     if (adset.spend >= stopLoss) {
       return { code: 'stop-loss', text: '到止损线仍无加购，建议关停', tone: 'bad' };
     }
+    // 没有点击就算不出 CPC，不能当作点击便宜
+    if (adset.clicks <= 0) {
+      return { code: 'no-clicks', text: '有花费但没有点击，检查素材', tone: 'watch' };
+    }
     if (cpc > CPC_LINES.warning) {
       return { code: 'expensive-clicks', text: 'CPC 偏高且无加购，留意高价流量', tone: 'bad' };
     }
