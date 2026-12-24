@@ -1,0 +1,17 @@
+.param {
+  display: grid;
+  align-content: start;
+  gap: 5px;
+  min-width: 0;
+}
+
+.param label {
+  font-size: var(--text-sm);
+  font-weight: 500;
+}
+
+.hint {
+  color: var(--muted);
+  font-size: var(--text-xs);
+  line-height: 1.4;
+}

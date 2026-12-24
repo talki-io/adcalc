@@ -1,0 +1,21 @@
+.reference {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+}
+.reference label {
+  font-weight: 600;
+}
+.reference > span:last-child {
+  color: var(--muted);
+  font-size: var(--text-sm);
+}
+.reference .select {
+  width: auto;
+  max-width: 100%;
+}
+.select select {
+  padding: 0 30px 0 14px;
+  border-radius: var(--radius-full);
+}

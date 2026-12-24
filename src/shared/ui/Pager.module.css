@@ -1,0 +1,58 @@
+.pager {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 24px;
+  padding: 10px 20px;
+  border-top: 1px solid var(--rule);
+  font-size: var(--text-sm);
+}
+
+.summary {
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.pages {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+.pages button,
+.gap {
+  display: grid;
+  place-items: center;
+  min-width: 32px;
+  height: 32px;
+  padding: 0 4px;
+  border: 0;
+  border-radius: var(--radius-full);
+  background: transparent;
+  font-variant-numeric: tabular-nums;
+}
+.pages button {
+  cursor: pointer;
+  transition:
+    background-color 0.2s,
+    transform 0.25s var(--ease);
+}
+.pages button:hover:not(:disabled) {
+  background: var(--fill);
+}
+.pages button:active:not(:disabled) {
+  transform: scale(0.92);
+}
+.pages button:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+.gap {
+  color: var(--muted);
+}
+.pages .current,
+.pages .current:hover:not(:disabled) {
+  background: var(--accent);
+  color: var(--on-accent);
+  font-weight: 600;
+}

@@ -1,0 +1,85 @@
+.track {
+  position: absolute;
+  inset: 0 0 -1px;
+  overflow: hidden;
+}
+
+.track > span {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+}
+
+.good {
+  left: 0;
+  background: var(--good-zone);
+}
+.watch {
+  background: var(--watch-zone);
+}
+.bad {
+  right: 0;
+  background: var(--bad-zone);
+}
+
+.line {
+  width: 2px;
+  margin-left: -1px;
+  background: var(--ink);
+}
+
+.track > .dot {
+  top: 50%;
+  bottom: auto;
+  width: 14px;
+  height: 14px;
+  border: 2.5px solid #fff;
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 0.5px rgb(0 0 0 / 10%),
+    0 2px 5px rgb(0 0 0 / 22%);
+  transform: translate(-50%, -50%);
+  transition: left 0.45s var(--ease);
+}
+.goodDot {
+  background: var(--good-mark);
+}
+.watchDot {
+  background: var(--watch-mark);
+}
+.badDot {
+  background: var(--bad-mark);
+}
+
+/* 超出刻度：贴在右侧并改为箭头 */
+.track > .overflow {
+  right: 6px;
+  width: 11px;
+  height: 14px;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
+  transform: translateY(-50%);
+}
+
+.empty {
+  display: block;
+  padding: 0 10px;
+  color: var(--bad);
+  font-size: var(--text-xs);
+  text-align: center;
+}
+
+.head {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  padding: 7px 10px;
+}
+.headLine {
+  position: absolute;
+  color: var(--ink);
+  font-weight: 600;
+  transform: translateX(-50%);
+}

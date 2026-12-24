@@ -1,0 +1,106 @@
+/* 宽屏三组并排，窄屏依次堆叠 */
+.groups {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px 0;
+}
+@media (max-width: 1100px) {
+  .groups {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.group {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+@media (min-width: 1101px) {
+  .group + .group {
+    margin-left: 24px;
+    padding-left: 24px;
+    border-left: 1px solid var(--rule);
+  }
+}
+.group legend {
+  float: left;
+  width: 100%;
+  margin-bottom: 10px;
+  padding: 0;
+  font-weight: 600;
+}
+.group legend + * {
+  clear: both;
+}
+
+.fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(104px, 1fr));
+  gap: 14px 16px;
+}
+.fields + .fields {
+  margin-top: 14px;
+}
+
+.result {
+  align-self: start;
+  display: grid;
+  gap: 5px;
+}
+.result span {
+  font-size: var(--text-sm);
+  font-weight: 500;
+}
+.result output {
+  height: 32px;
+  font-size: 1.125rem;
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  line-height: 32px;
+}
+
+/* 方案名称、输入框与各项结果共用同一条列中线；两侧各留出删除按钮的宽度 */
+.scenarioHead {
+  position: relative;
+  min-width: 210px;
+  padding: 0 32px;
+}
+.scenarioHead input {
+  text-align: center;
+}
+.scenarioHead button {
+  position: absolute;
+  top: 2px;
+  right: 0;
+}
+
+.matrix thead th {
+  vertical-align: middle;
+}
+.matrix tbody th {
+  font-weight: 400;
+  text-align: left;
+}
+.matrix tbody th[scope='rowgroup'] {
+  --row-line: var(--rule-strong);
+  padding-top: 14px;
+  border-bottom-color: var(--rule-strong);
+  color: var(--ink);
+  font-size: var(--text-sm);
+  font-weight: 600;
+}
+.matrix .groupHint {
+  padding-top: 14px;
+  padding-left: 42px;
+  border-bottom-color: var(--rule-strong);
+  color: var(--muted);
+  font-size: var(--text-xs);
+  text-align: left;
+}
+.matrix tbody td {
+  text-align: center;
+}
+.matrix .control {
+  padding: 0 32px;
+}

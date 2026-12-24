@@ -1,0 +1,48 @@
+.dialog {
+  width: min(320px, calc(100vw - 40px));
+  padding: 24px 20px 20px;
+  border: 0;
+  border-radius: 22px;
+  background: var(--dialog);
+  color: var(--ink);
+  box-shadow: var(--shadow-float);
+  text-align: center;
+}
+.dialog[open] {
+  animation: pop 0.35s var(--ease);
+}
+.dialog::backdrop {
+  background: var(--scrim);
+  backdrop-filter: blur(4px);
+  animation: fade 0.25s ease-out;
+}
+.dialog h2 {
+  font-size: 1.0625rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+.dialog p {
+  margin-top: 6px;
+  color: var(--muted);
+  font-size: var(--text-sm);
+}
+.actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 20px;
+}
+.actions button {
+  min-height: 36px;
+}
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: scale(1.08);
+  }
+}
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}

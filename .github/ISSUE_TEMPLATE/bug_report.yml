@@ -1,0 +1,21 @@
+name: 问题反馈
+description: 计算结果不对或页面异常
+labels: [bug]
+body:
+  - type: textarea
+    id: steps
+    attributes:
+      label: 操作步骤与输入数据
+      description: 可以附上导出的配置 JSON，注意先去掉不便公开的经营数据
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: 期望结果与实际结果
+    validations:
+      required: true
+  - type: input
+    id: browser
+    attributes:
+      label: 浏览器与版本

@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta
+      name="description"
+      content="测算独立站 SKU 利润、保本 CPA、转化漏斗与 Meta 广告出价，数据只保存在你的浏览器里。"
+    />
+    <meta name="color-scheme" content="light dark" />
+    <meta
+      name="theme-color"
+      content="#fbfbfd"
+      data-scheme="light"
+      media="(prefers-color-scheme: light)"
+    />
+    <meta
+      name="theme-color"
+      content="#18181a"
+      data-scheme="dark"
+      media="(prefers-color-scheme: dark)"
+    />
+    <script>
+      // 在首次绘制前应用手动选择的外观，避免刷新时先闪一下系统外观
+      try {
+        const theme = localStorage.getItem('adcalc.theme');
+        if (theme === 'light' || theme === 'dark') document.documentElement.dataset.theme = theme;
+      } catch {
+        // 浏览器禁用了本地存储，跟随系统
+      }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>AdCalc · 独立站盈利与广告测算</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

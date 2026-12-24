@@ -1,0 +1,4 @@
+dist
+coverage
+package-lock.json
+src/domain/__fixtures__

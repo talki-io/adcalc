@@ -1,0 +1,49 @@
+.sheet {
+  min-width: 0;
+  border-radius: var(--radius);
+  background: var(--sheet);
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+}
+
+.header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px 24px;
+  padding: 20px 20px 16px;
+}
+.header > div:first-child {
+  flex: 1 1 320px;
+}
+.header h2 {
+  font-size: var(--text-lg);
+  font-weight: 600;
+  letter-spacing: -0.014em;
+  line-height: 1.35;
+}
+.header p {
+  max-width: 68em;
+  margin-top: 4px;
+  color: var(--muted);
+  font-size: var(--text-sm);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.body {
+  padding: 4px 20px 20px;
+}
+
+.note {
+  padding: 12px 20px 16px;
+  border-top: 1px solid var(--rule);
+  color: var(--muted);
+  font-size: var(--text-sm);
+}

@@ -1,0 +1,104 @@
+.button {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-height: 32px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: var(--radius-full);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color 0.2s,
+    transform 0.25s var(--ease);
+}
+.button svg {
+  flex: none;
+}
+/* 图标自带留白，左侧少缩进一点，视觉上才居中 */
+.button:has(svg) {
+  padding-left: 11px;
+}
+.button:active {
+  transform: scale(0.96);
+}
+
+.primary {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+.primary:hover {
+  background: var(--accent-hover);
+}
+
+.secondary {
+  background: var(--fill);
+}
+.secondary:hover {
+  background: var(--fill-hover);
+}
+
+.danger {
+  background: var(--danger);
+  color: #fff;
+}
+.danger:hover {
+  background: var(--danger-hover);
+}
+
+.toolbar,
+.toolbar:has(svg) {
+  padding: 0 10px 0 8px;
+  background: transparent;
+}
+.toolbar:hover {
+  background: var(--fill);
+}
+@media (max-width: 1400px) {
+  .toolbar,
+  .toolbar:has(svg) {
+    width: 36px;
+    min-height: 36px;
+    padding: 0;
+  }
+  /* 视觉上隐藏文字，读屏仍可读到 */
+  .toolbar .label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+}
+
+.remove {
+  display: inline-grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  transition:
+    background-color 0.2s,
+    color 0.2s,
+    transform 0.25s var(--ease);
+}
+.remove:hover:not(:disabled) {
+  background: var(--bad-bg);
+  color: var(--bad);
+}
+.remove:active:not(:disabled) {
+  transform: scale(0.9);
+}
+.remove:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}

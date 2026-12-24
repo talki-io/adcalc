@@ -1,0 +1,40 @@
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 11px 3px 4px;
+  border-radius: var(--radius-full);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  white-space: nowrap;
+}
+.icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  color: var(--on-tone);
+}
+.good {
+  background: var(--good-bg);
+  color: var(--good);
+}
+.good .icon {
+  background: var(--good);
+}
+.watch {
+  background: var(--watch-bg);
+  color: var(--watch);
+}
+.watch .icon {
+  background: var(--watch);
+}
+.bad {
+  background: var(--bad-bg);
+  color: var(--bad);
+}
+.bad .icon {
+  background: var(--bad);
+}
