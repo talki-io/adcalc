@@ -13,3 +13,10 @@ it.each([
   expect(before.text).toContain(`$${stopLoss} `);
   expect(diagnoseAdset(adset(stopLoss), ref).code).toBe('stop-loss');
 });
+
+it('有花费但没有点击时提醒检查，到止损线仍判关停', () => {
+  const ref = { beCpa: 40, beAtcMax: 10, profitAtcMax: 8 };
+  const noClicks = (spend: number) => diagnoseAdset({ name: '', spend, clicks: 0, atc: 0 }, ref);
+  expect(noClicks(20)).toMatchObject({ code: 'no-clicks', tone: 'watch' });
+  expect(noClicks(26)).toMatchObject({ code: 'stop-loss', tone: 'bad' });
+});
